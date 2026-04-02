@@ -1,7 +1,12 @@
 from django.db import models
 from django.utils import timezone
-
+from django.contrib.auth.models import User
 class Task(models.Model):
+    user = models.ForeignKey(
+        User,
+        on_delete=models.CASCADE,
+        verbose_name='Пользователь'
+    )
     title = models.CharField(
         max_length=200,
         verbose_name='Название'
@@ -25,16 +30,16 @@ class Task(models.Model):
     )
 class Meta:
     verbose_name = 'Задача',
-    veerbose_name_plural = 'Задача',
+    verbose_name_plural = 'Задача',
     ordering = ['-created_at']
 
     def __str__(self):
-        return self.title 
+        return self.title
     
     def get_priority_display_custom(self):
         colors = {
             1: '🔵 Низкий',
-            2: '🟡 Средний', 
+            2: '🟡 Средний',
             3: '🔴 Высокий'
         }
         return colors.get(self.priority, 'Неизвестно')

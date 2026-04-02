@@ -2,10 +2,10 @@ from django.shortcuts import render, redirect, get_object_or_404
 from .models import Task
 
 def task_list(request):
-    tasks = Task.objects.all()
+    tasks = Task.objects.filter(user = request.user)
     total_tasks = tasks.count()
-    completed_tasks = Task.objects.filter(completed=True).count()
-    active_tasks = Task.objects.filter(completed=False).count()
+    completed_tasks = tasks.filter(completed=True).count()
+    active_tasks = tasks.filter(completed=False).count()
     
     return render(request, 'tasks/task_list.html', {
         'tasks': tasks,
@@ -21,6 +21,7 @@ def task_create(request):
         priority = request.POST.get('priority')
         
         Task.objects.create(
+            user=request.user,
             title=title,
             description=description,
             priority=priority
