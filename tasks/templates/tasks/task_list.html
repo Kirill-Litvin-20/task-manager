@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta charset="UTF-8">
+        <title>Мои Задачи</title>
+        <style>
+            body {
+                font-family: 'Segoe UI', Arial, sans-serif;
+                margin: 0;
+                padding: 20px;
+                background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+                min-height: 100vh;
+            }
+            .container {
+                background: white;
+                max-width: 800px;
+                margin: 0 auto;
+                padding: 30px;
+                border-radius: 25px;
+                box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            }
+            h1 {
+                text-align: center;
+                color: #333;
+                margin-bottom: 30px;
+            }
+            .task-list {
+                list-style: none;
+                padding: 0;
+            }
+            .task-item {
+                background:#f8f9fa;
+                padding: 15px;
+                margin-bottom: 10px;
+                border-radius: 15px;
+                border-left: 5px solid;
+                transition: transform 0.3s;
+            }
+            .task-item:hover {
+                transform: translateX(7px);
+            }
+            .priority-high {
+                border-left-color: #dc3545;
+            }
+            .priority-medium {
+                border-left-color: #ffc107;
+            }
+            .priority-low {
+                border-left-color: #28a735;
+            }
+            .badge {
+                display: inline-block;
+                padding: 3px 8px;
+                border-radius: 3px;
+                font-size: 12px;
+                margin-right: 5px;
+            }
+            .badge-completed{
+                background: #28a735;
+                color: white
+            }
+            .badge-pending{
+                background: #ffc107;
+                color: #333;
+            }
+            .empty-state {
+                text-align: center;
+                padding: 40px;
+                color: #999;
+            }
+            .add-task-selection {
+                background: #f8f9fa;
+                border-radius: 10px;
+                padding: 30px;
+                padding-bottom: 20px;
+                margin-bottom: 50px;
+            }
+            .add-task-selection h2 {
+                margin-top: 0;
+                margin-bottom: 20px;
+                color: #333;
+                font-size: 1.5em;
+            }
+            .form-group {
+                margin-bottom: 15px;
+            }
+            .form-group label {
+                display: block;
+                margin-bottom: 5px;
+                color: #555;
+                font-weight: bold;
+                font-size: 14px;
+            }
+            .form-group input,
+            .form-group textarea,
+            .form-group select {
+                width: 100%;
+                padding: 10px;
+                border: 2px solid #e0e0e0;
+                border-radius: 5px;
+                font-size: 16px;
+                font-family: inherit;
+                transition: border-color 0.3s;
+            }
+            .form-group input:focus,
+            .form-group textarea:focus,
+            .form-group select:focus {
+                outline: none;
+                border-color: #667eea;
+            }
+            .form-group textarea {
+                resize: vertical;
+                min-width: 80px;
+            }
+            .btn-submit {
+                background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+                color: white;
+                border: none;
+                padding: 12px 24px;
+                margin-top: 20px;
+                border-radius: 5px;
+                font-size: 16px;
+                font-weight: bold;
+                cursor: pointer;
+                width: 100%;
+                transition: transform 0.3s, box-shadow 0.3s;
+            }
+            .btn-submit:hover {
+                transform: translateY(-2px);
+                box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+            }
+            .task-actions {
+                display: flex;
+                justify-content: space-between;
+                gap: 10px;
+                margin-top: 15px;
+                flex-wrap: wrap;
+            }
+            .btn {
+                padding: 8px 16px;
+                border: none;
+                border-radius: 5px;
+                cursor: pointer;
+                font-size: 14px;
+                text-decoration: none;
+                display: inline-block;
+                transition: all 0.3s;
+                font-weight: 500;
+            }
+            .btn-complete {
+                background: linear-gradient(135deg, #188d33, #20c997);
+                color: white;
+            }
+            .btn-complete:hover {
+                transform: translateY(-2px);
+                box-shadow: 0 5px 15px rgba(40, 167, 69, 0.3);
+            }
+            .btn-pending {
+                background: linear-gradient(135deg, #ffc107, #fd7e14 );
+                color: white;
+            }
+            .btn-pending:hover {
+                transform: translateY(-2px);
+                box-shadow: 0 5px 15px rgba(255, 193, 7, 0.3)
+            }
+            .btn-delete {
+                background: linear-gradient(135deg, #7b1002, #ee2626);
+                color: white;
+            }
+            .btn-delete:hover {
+                transform: translateY(-2px);
+                box-shadow: 0 5px 15px rgba(162, 0, 0, 0.625);
+            }
+            .task-stats {
+                display: flex;
+                justify-content: space-around;
+                background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+                color: white;
+                padding: 15px;
+                border-radius: 10px;
+                margin-bottom: 30px;
+                font-size: 16px;
+                font-weight: bold;
+                box-shadow: 0 5px 15px rgba(102, 126, 234, 0.3) ;
+            }
+            .task-stats p {
+                margin: 0;
+                padding: 5px 15px;
+                background: rgba(255, 255, 255, 0.2);
+                border-radius: 5px;
+            }
+            .search-section {
+                margin-bottom: 30px;
+            }
+            
+            .search-form {
+                display: flex;
+                gap: 10px;
+            }
+            
+            .search-input {
+                flex: 1;
+                padding: 12px 15px;
+                border: 2px solid #e0e0e0;
+                border-radius: 8px;
+                font-size: 16px;
+                transition: border-color 0.3s;
+            }
+            
+            .search-input:focus {
+                outline: none;
+                border-color: #667eea;
+            }
+            
+            .search-btn {
+                padding: 12px 24px;
+                background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+                color: white;
+                border: none;
+                border-radius: 8px;
+                font-size: 16px;
+                font-weight: bold;
+                cursor: pointer;
+                transition: transform 0.3s;
+            }
+            
+            .search-btn:hover {
+                transform: translateY(-2px);
+            }
+        </style>
+    </head>
+    <body>
+        <div class="container">
+            <h1>📋 Мои задачи</h1>
+            <div class="task-stats">
+                <p>Всего задач: {{ total_tasks }}</p>
+                <p>Выполнено задач: {{ completed_tasks }}</p>
+                <p>Осталось: {{ active_tasks }}</p>
+            </div>
+            <div class="search_section">
+                <form method="GET" class="search-form">
+                    <input type="text"
+                        name="q"
+                        placeholder="🔍 Поиск по названию или описанию..."
+                        value="{{ search_query }}"
+                        class="search-input">
+                    <button type="submit" class="search-btn">Найти</button>
+                </form>
+            </div>
+            <div class="add-task-selection">
+                <h2>➕ Новая задача</h2>
+                <form method="POST" action="{% url 'task_create' %}" class="add-task-form">
+                    {% csrf_token %}
+                    <div class="form-group">
+                        <label for="title">Название:</label>
+                        <input type="text"
+                                id="title"
+                                name="title"
+                                placeholder="Что нужно сделать?"
+                                required>
+                    </div>
+                    <div class="form-group">
+                        <label for="description">Описание:</label>
+                        <textarea id="description"
+                                    name="description"
+                                    placeholder="Подробности"
+                                    rows="3"></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="priority">Приоритет:</label>
+                        <select id="priority" name="priority">
+                            <option value="1">🔵 Низкий</option>
+                            <option value='2' selected>🟡 Средний</option>
+                            <option value="3">🔴 Высокий</option>
+                        </select>
+                    </div>
+                <button type="submit" class="btn-submit">➕ Добавить задачу</button>
+                </form>
+            </div>
+            {% if tasks %}
+                <ul class="task-list">
+                    {% for task in tasks %}
+                        <li class="task-item
+                            {% if task.priority == 3 %}priority-high
+                            {% elif task.priority == 2 %}priority-medium
+                            {% else %}priority-low
+                            {% endif %}">
+
+                            <div class="task-title">
+                                <strong>{{ task.title }}</strong>
+                                {% if task.completed %}
+                                    <span class="badge badge-completed">Выполнено</span>
+                                {% else %}
+                                    <span class='badge badge-pending'>В процессе</span>
+                                {% endif %}
+                            </div>
+                            <div class="task-meta">
+                                <span class="badge">
+                                    {% if task.priority == 3 %}🔴 Высокий
+                                    {% elif task.priority == 2 %}🟡 Средний
+                                    {% else %}🔵 Низкий
+                                    {% endif %}
+                                </span>
+                                <span>📅 {{ task.created_at|date:'d.m.Y H:i' }}</span>
+                                {% if task.description %}
+                                    <p>{{ task.description }}</p>
+                                {% endif %}
+                            </div>
+                            <div class="task-actions">
+                                {% if task.completed %}
+                                    <a href="{% url 'task_toggle' task.id %}" class="btn btn-pending">↩️ Вернуть</a>
+                                {% else %}
+                                    <a href="{% url 'task_toggle' task.id %}" class="btn btn-complete">✅ Выполнено</a>
+                                {% endif %}
+                                    <a href="{% url 'task_delete' task.id %}" 
+                                    class="btn btn-delete"
+                                    onclick="return confirm('Вы уверены, что хотите удалить задачу?')">❌ Удалить</a>
+                                
+                            </div>
+                        </li>
+                    {% endfor %}
+                </ul>
+            {% else %}
+                <div class="empty-state">
+                    <p>😴 У тебя пока нет задач</p>
+                    <p>Создай первую задачу в админке</p>
+                </div>
+            {% endif %}
+        </div>
+    </body>
+</html>

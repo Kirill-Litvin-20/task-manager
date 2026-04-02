@@ -1,0 +1,38 @@
+from django.shortcuts import render, redirect, get_object_or_404
+from .models import Task
+
+def task_list(request):
+    tasks = Task.objects.all()
+    total_tasks = tasks.count()
+    completed_tasks = Task.objects.filter(completed=True).count()
+    active_tasks = Task.objects.filter(completed=False).count()
+    
+    return render(request, 'tasks/task_list.html', {
+        'tasks': tasks,
+        'total_tasks': total_tasks,
+        'completed_tasks': completed_tasks,
+        'active_tasks': active_tasks
+        })
+def task_create(request):   
+
+    if request.method == 'POST':
+        title = request.POST.get('title')
+        description = request.POST.get('description')
+        priority = request.POST.get('priority')
+        
+        Task.objects.create(
+            title=title,
+            description=description,
+            priority=priority
+        )
+        return redirect('task_list')
+    return redirect('task_list')
+def task_toggle(request, task_id):
+    task = get_object_or_404(Task, id=task_id)
+    task.completed = not task.completed
+    task.save()
+    return redirect('task_list')
+def task_delete(request, task_id):
+    task = get_object_or_404(Task, id=task_id)
+    task.delete()
+    return redirect('task_list')
