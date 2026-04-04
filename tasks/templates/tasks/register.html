@@ -1,0 +1,8 @@
+<form method="POST">
+    {% csrf_token %}
+
+    <input name="username" placeholder="Логин">
+    <input name="password" type="password" placeholder="Пароль">
+
+    <button type="submit">Зарегистрироваться</button>
+</form>
